@@ -16,7 +16,12 @@ const api = axios.create({
  */
 api.interceptors.request.use(
   (request) => {
-    console.log("Starting Request", request);
+    // console.log("Starting Request", request);
+    // // 비밀번호가 들어있는 request.data 전체를 찍지 말기
+    console.log("Starting Request", {
+      method: request.method,
+      url: request.url,
+    });
     request.headers.authorization = `Bearer ${sessionStorage.getItem("token")}`;
     return request;
   },

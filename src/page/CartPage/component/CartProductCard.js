@@ -15,6 +15,8 @@ const CartProductCard = ({ item }) => {
   const deleteCart = (id) => {
     dispatch(deleteCartItem(id));
   };
+  const currentStock = item.productId.stock?.[item.size] || 0;
+  const quantityOptions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   return (
     <div className="product-card-cart">
@@ -41,25 +43,23 @@ const CartProductCard = ({ item }) => {
           <div>Total: ₩ {currencyFormat(item.productId.price * item.qty)}</div>
           <div>
             Quantity:
-            <Form.Select
-              onChange={(event) =>
-                handleQtyChange(item._id, event.target.value)
-              }
-              required
-              defaultValue={item.qty}
-              className="qty-dropdown"
-            >
-              <option value={1}>1</option>
-              <option value={2}>2</option>
-              <option value={3}>3</option>
-              <option value={4}>4</option>
-              <option value={5}>5</option>
-              <option value={6}>6</option>
-              <option value={7}>7</option>
-              <option value={8}>8</option>
-              <option value={9}>9</option>
-              <option value={10}>10</option>
-            </Form.Select>
+            {currentStock > 0 ? (
+  <Form.Select
+    onChange={(event) => handleQtyChange(item._id, event.target.value)}
+    required
+    defaultValue={item.qty}
+    className="qty-dropdown"
+  >
+    {quantityOptions.map((qty) => (
+      <option key={qty} value={qty} disabled={qty > currentStock}>
+        {qty}
+      </option>
+    ))}
+  </Form.Select>
+) : (
+  <span>재고 없음</span>
+)}
+
           </div>
         </Col>
       </Row>

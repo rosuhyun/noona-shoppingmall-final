@@ -22,7 +22,9 @@ const OrderStatusCard = ({ orderItem }) => {
           <div className="text-12">{orderItem.createdAt.slice(0, 10)}</div>
 
           <div>
-            {orderItem.items[0].productId.name}
+            {/* {orderItem.items[0].productId.name} */}
+            {orderItem.items[0].productId.name} ({orderItem.items[0].size}) - {" "}
+            {orderItem.items[0].qty}개
             {orderItem.items.length > 1 && `외 ${orderItem.items.length - 1}개`}
           </div>
           <div>₩ {currencyFormat(orderItem.totalPrice)}</div>
